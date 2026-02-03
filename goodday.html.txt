@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Day for a Special Friend | 2025 Interactive Greeting</title>
+    
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    
+    <!-- GSAP for Ultra-Smooth 2025 Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --accent-primary: #ff7eb3; /* Soft Rose */
+            --accent-secondary: #7afcff; /* Electric Cyan */
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #e0e0e0;
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --font-accent: 'Dancing Script', cursive;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Custom cursor implementation */
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Custom Interactive Cursor --- */
+        #cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease;
+        }
+
+        /* --- Ambient Particle Background --- */
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        /* --- Layout & Journey Sections --- */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- Content Styling --- */
+        .hero-text {
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            opacity: 0;
+        }
+
+        .sub-text {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-bottom: 2rem;
+            opacity: 0;
+        }
+
+        .handwritten {
+            font-family: var(--font-accent);
+            font-size: 2.5rem;
+            color: var(--accent-primary);
+            margin: 1rem 0;
+        }
+
+        /* --- Bento Grid (2025 Trend) --- */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+            width: 100%;
+        }
+
+        .bento-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .bento-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-secondary);
+        }
+
+        /* --- Buttons --- */
+        .cta-button {
+            background: transparent;
+            border: 1px solid var(--accent-primary);
+            color: var(--accent-primary);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-primary);
+            color: var(--bg-dark);
+            box-shadow: 0 0 30px rgba(255, 126, 179, 0.4);
+        }
+
+        /* --- Interaction States --- */
+        .reveal { opacity: 0; transform: translateY(30px); }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .bento-grid { grid-template-columns: 1fr; }
+            .glass-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- Step 1: Greeting & Time-Based Entry -->
+    <section id="hero">
+        <div class="glass-card">
+            <h1 class="hero-text" id="time-greeting">Good Day</h1>
+            <p class="sub-text reveal">Today is a canvas, and you're the artist.</p>
+            <div class="handwritten reveal">To my favorite human...</div>
+            <button class="cta-button reveal" onclick="startJourney()">Open Today's Gift</button>
+        </div>
+    </section>
+
+    <!-- Step 2: The Emotional Why -->
+    <section id="heart" style="display: none;">
+        <div class="glass-card">
+            <h2 class="hero-text" style="font-size: 2.5rem;">Why You Matter</h2>
+            <p class="sub-text" style="opacity: 1;">In a world of noise, you are the most beautiful melody.</p>
+            
+            <div class="bento-grid">
+                <div class="bento-item">
+                    <h4 style="color: var(--accent-secondary)">The Laughs</h4>
+                    <p style="font-size: 0.9rem">For the inside jokes that only we understand.</p>
+                </div>
+                <div class="bento-item">
+                    <h4 style="color: var(--accent-primary)">The Support</h4>
+                    <p style="font-size: 0.9rem">For being the anchor whenever the waves get high.</p>
+                </div>
+                <div class="bento-item">
+                    <h4 style="color: #ffd700">The Vibe</h4>
+                    <p style="font-size: 0.9rem">Because simply being around you makes everything better.</p>
+                </div>
+            </div>
+            
+            <button class="cta-button" style="margin-top: 2.5rem;" onclick="showFinal()">A Little Reminder</button>
+        </div>
+    </section>
+
+    <!-- Step 3: Final Affirmation -->
+    <section id="final" style="display: none;">
+        <div class="glass-card">
+            <div class="handwritten">My Best Friend,</div>
+            <h1 class="hero-text" style="opacity: 1; font-size: 3rem;">Have a spectacular day.</h1>
+            <p class="sub-text" style="opacity: 1;">Don't forget how incredibly proud I am of you. Go out there and shine like the star you are.</p>
+            
+            <div id="interactive-heart" style="font-size: 4rem; margin: 2rem 0; filter: drop-shadow(0 0 15px var(--accent-primary));">❤️</div>
+            
+            <button class="cta-button" onclick="location.reload()">Replay the Love</button>
+        </div>
+    </section>
+
+    <script>
+        // --- 1. Dynamic Time Greeting ---
+        const hours = new Date().getHours();
+        const greetingElement = document.getElementById('time-greeting');
+        if (hours < 12) greetingElement.innerText = "Good Morning ✨";
+        else if (hours < 17) greetingElement.innerText = "Good Afternoon ☀️";
+        else greetingElement.innerText = "Good Evening 🌙";
+
+        // --- 2. Custom Cursor Logic ---
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => {
+            gsap.to(cursor, {
+                x: e.clientX - 10,
+                y: e.clientY - 10,
+                duration: 0.1
+            });
+        });
+
+        // --- 3. Initial Hero Animations ---
+        window.onload = () => {
+            const tl = gsap.timeline();
+            tl.to(".hero-text", { opacity: 1, y: -10, duration: 1.2, ease: "power4.out" })
+              .to(".reveal", { opacity: 1, y: 0, duration: 0.8, stagger: 0.2 }, "-=0.5");
+        };
+
+        // --- 4. Interactive Journey Logic ---
+        function startJourney() {
+            gsap.to("#hero .glass-card", { 
+                scale: 0.8, 
+                opacity: 0, 
+                duration: 0.8, 
+                onComplete: () => {
+                    document.getElementById('hero').style.display = 'none';
+                    const heartSection = document.getElementById('heart');
+                    heartSection.style.display = 'flex';
+                    gsap.fromTo("#heart .glass-card", 
+                        { scale: 1.2, opacity: 0 }, 
+                        { scale: 1, opacity: 1, duration: 1, ease: "elastic.out(1, 0.75)" }
+                    );
+                } 
+            });
+        }
+
+        function showFinal() {
+            gsap.to("#heart .glass-card", { 
+                x: -100, 
+                opacity: 0, 
+                duration: 0.5, 
+                onComplete: () => {
+                    document.getElementById('heart').style.display = 'none';
+                    const finalSection = document.getElementById('final');
+                    finalSection.style.display = 'flex';
+                    gsap.fromTo("#final .glass-card", 
+                        { x: 100, opacity: 0 }, 
+                        { x: 0, opacity: 1, duration: 0.8 }
+                    );
+                    
+                    // Pulse heart
+                    gsap.to("#interactive-heart", {
+                        scale: 1.2,
+                        repeat: -1,
+                        yoyo: true,
+                        duration: 0.6,
+                        ease: "power1.inOut"
+                    });
+                }
+            });
+        }
+
+        // --- 5. Background Particle Engine ---
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.color = Math.random() > 0.5 ? '#ff7eb3' : '#7afcff';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function createParticles() {
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+        createParticles();
+        animate();
+    </script>
+</body>
+</html>
